@@ -1,3 +1,10 @@
+:root {
+  --color-header: #929292;
+  --color-surface: #d4d4d4;
+  --color-accent: #45a1fa;
+  --radius: 6px;
+}
+
 *,
 *::before,
 *::after {
@@ -6,5 +13,127 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  color: #000;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* The page fills the screen and only the results scroll. */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.header {
+  display: grid;
+  flex: 0 0 64px;
+  place-items: center;
+  background: var(--color-header);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.search {
+  flex-shrink: 0;
+  align-self: center;
+  width: min(346px, 100% - 32px);
+  height: 47px;
+  margin: 22px 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font: inherit;
+  text-align: center;
+}
+
+.search::placeholder {
+  color: #000;
+  opacity: 0.7;
+}
+
+.status {
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.results {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(min(191px, 100%), 1fr));
+  align-content: start;
+  gap: 28px 50px;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 24px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  padding: 19px 16px 32px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 3px 3px 5px rgb(0 0 0 / 50%);
+}
+
+.card__avatar {
+  border-radius: 50%;
+}
+
+.card__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.card__login {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__link {
+  padding: 12px 32px;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: inherit;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .results {
+    grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .card__link {
+    padding-inline: 16px;
+  }
 }
