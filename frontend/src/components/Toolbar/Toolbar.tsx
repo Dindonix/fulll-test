@@ -1,7 +1,8 @@
-import { Checkbox } from './Checkbox.tsx'
+import { Checkbox } from '../Checkbox/Checkbox.tsx'
 import { DeleteIcon, DuplicateIcon } from './icons.tsx'
+import styles from './Toolbar.module.css'
 
-type SelectionToolbarProps = {
+type ToolbarProps = {
   selectedCount: number
   totalCount: number
   allSelected: boolean
@@ -10,12 +11,12 @@ type SelectionToolbarProps = {
   onDelete: () => void
 }
 
-export function SelectionToolbar(props: SelectionToolbarProps) {
+export function Toolbar(props: ToolbarProps) {
   const { selectedCount, totalCount, allSelected } = props
   const hasSelection = selectedCount > 0
 
   return (
-    <div className="toolbar" role="group" aria-label="Selection">
+    <div className={styles.toolbar} role="group" aria-label="Selection">
       <Checkbox
         label="Select all users"
         checked={allSelected}
@@ -23,11 +24,11 @@ export function SelectionToolbar(props: SelectionToolbarProps) {
         disabled={totalCount === 0}
         onChange={props.onToggleAll}
       />
-      <p className="toolbar__count" aria-live="polite">
+      <p className={styles.count} aria-live="polite">
         <strong>{selectedCount}</strong> {selectedCount === 1 ? 'element' : 'elements'} selected
       </p>
       <button
-        className="icon-button"
+        className={styles.iconButton}
         type="button"
         aria-label="Duplicate selected users"
         disabled={!hasSelection}
@@ -36,7 +37,7 @@ export function SelectionToolbar(props: SelectionToolbarProps) {
         <DuplicateIcon />
       </button>
       <button
-        className="icon-button"
+        className={styles.iconButton}
         type="button"
         aria-label="Delete selected users"
         disabled={!hasSelection}

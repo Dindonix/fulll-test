@@ -1,3 +1,5 @@
+import styles from './Checkbox.module.css'
+
 type CheckboxProps = {
   label: string
   checked: boolean
@@ -9,7 +11,7 @@ type CheckboxProps = {
 export function Checkbox({ label, checked, indeterminate = false, disabled, onChange }: CheckboxProps) {
   return (
     <input
-      className="checkbox"
+      className={styles.checkbox}
       type="checkbox"
       aria-label={label}
       checked={checked}

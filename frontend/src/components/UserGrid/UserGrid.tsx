@@ -1,23 +1,24 @@
 import { useReducer } from 'react'
-import type { GithubUser } from '../types/github.ts'
-import { areAllSelected, cardsReducer, createCardsState } from '../state/cardsReducer.ts'
-import { SelectionToolbar } from './SelectionToolbar.tsx'
-import { UserCard } from './UserCard.tsx'
+import type { GithubUser } from '../../types/github.ts'
+import { areAllSelected, cardsReducer, createCardsState } from '../../state/cardsReducer.ts'
+import { Toolbar } from '../Toolbar/Toolbar.tsx'
+import { UserCard } from '../UserCard/UserCard.tsx'
+import styles from './UserGrid.module.css'
 
-type UserResultsProps = {
+type UserGridProps = {
   users: GithubUser[]
   editMode: boolean
 }
 
 /** `users` only initialises the cards: give a new `key` to start over with other users. */
-export function UserResults({ users, editMode }: UserResultsProps) {
+export function UserGrid({ users, editMode }: UserGridProps) {
   const [state, dispatch] = useReducer(cardsReducer, users, createCardsState)
   const { cards, selectedIds } = state
 
   return (
     <>
       {editMode && (
-        <SelectionToolbar
+        <Toolbar
           selectedCount={selectedIds.size}
           totalCount={cards.length}
           allSelected={areAllSelected(state)}
@@ -27,9 +28,9 @@ export function UserResults({ users, editMode }: UserResultsProps) {
         />
       )}
       {cards.length === 0 ? (
-        <p className="status">All users have been deleted.</p>
+        <p className={styles.empty}>All users have been deleted.</p>
       ) : (
-        <ul className="results" aria-label="Users">
+        <ul className={styles.grid} aria-label="Users">
           {cards.map(({ id, user }) => (
             <li key={id}>
               <UserCard
