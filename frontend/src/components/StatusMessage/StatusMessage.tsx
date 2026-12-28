@@ -1,4 +1,4 @@
-import { RateLimitError } from '../../api/client.ts'
+import { RateLimitError } from '../../api/github.ts'
 import styles from './StatusMessage.module.css'
 
 type StatusMessageProps = {

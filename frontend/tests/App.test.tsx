@@ -52,7 +52,7 @@ it('does not search for blanks', async () => {
   const { user, input } = setup()
 
   await user.type(input, '   ')
-  await new Promise((resolve) => setTimeout(resolve, 400))
+  await new Promise((resolve) => setTimeout(resolve, 500))
 
   expect(fetchMock).not.toHaveBeenCalled()
 })
@@ -76,20 +76,17 @@ it('ignores a late response to a previous search', async () => {
   expect(screen.queryByText('alice')).not.toBeInTheDocument()
 })
 
-it('reuses the results when going back to a previous search', async () => {
-  fetchMock
-    .mockResolvedValueOnce(usersResponse('alice'))
-    .mockResolvedValueOnce(usersResponse('alicia'))
+it('does not search again after a quick back and forth', async () => {
+  fetchMock.mockResolvedValue(usersResponse('alice'))
   const { user, input } = setup()
 
   await user.type(input, 'ali')
   await screen.findByText('alice')
-  await user.type(input, 'c')
-  await screen.findByText('alicia')
-  await user.type(input, '{Backspace}')
+  await user.type(input, 'c{Backspace}')
+  await new Promise((resolve) => setTimeout(resolve, 500))
 
-  expect(await screen.findByText('alice')).toBeInTheDocument()
-  expect(requestedQueries()).toEqual(['ali', 'alic'])
+  expect(screen.getByText('alice')).toBeInTheDocument()
+  expect(requestedQueries()).toEqual(['ali'])
 })
 
 it('tells when there is no result', async () => {

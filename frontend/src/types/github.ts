@@ -9,8 +9,6 @@ export type SearchUsersParams = {
   q: string
   sort?: 'followers' | 'repositories' | 'joined'
   order?: 'asc' | 'desc'
-  per_page?: number
-  page?: number
 }
 
 export type SearchUsersResponse = {
