@@ -29,12 +29,17 @@ Vérifications : `npm test`, `npm run lint`, `npm run build`.
 
 ```
 src/
-├── api/          routes, construction des URL, envoi des requêtes (sans React)
-├── types/        types partagés
-├── hooks/        useDebounce, useFetch
-├── state/        reducer des cartes : sélection, duplication, suppression
-└── components/   un dossier par composant, avec son CSS Module
-tests/            même structure que src/
+├── api/              appels à l'API Github (sans React)
+├── types/            types partagés
+├── hooks/            useDebounce, useUsers
+├── state/            reducer des cartes : sélection, duplication, suppression
+├── components/
+│   ├── atoms/        Avatar, ButtonLink, Checkbox, Icon, IconButton, SearchInput, ToggleButton
+│   ├── molecules/    StatusMessage, Toolbar, UserCard
+│   ├── organisms/    Header, UserGrid
+│   └── templates/    PageLayout
+└── pages/            SearchPage
+tests/
 ```
 
 ## Choix techniques
@@ -46,10 +51,9 @@ tests/            même structure que src/
 
 ### Frontend
 
-- **Requêtes** : `useFetch(getUsers({ q }))`, avec `fetch` natif. `getUsers` ne fait que construire l'URL ; `useFetch` envoie la requête quand cette URL change.
-- **Types** : l'URL porte le type de sa réponse, donc les paramètres et `data` sont typés et s'autocomplètent sans annotation.
-- **Frappe rapide** : la recherche part 400 ms après la dernière frappe (`useDebounce`) et `AbortController` annule la précédente. Chaque réponse est rangée sous son URL, donc une réponse tardive ne peut pas s'afficher pour une autre recherche.
-- **Allers-retours** : les réponses sont gardées en mémoire. Revenir à une recherche précédente ne consomme pas de requête.
+- **Atomic design** : les atomes ne connaissent pas le métier, les molécules les assemblent, les organismes forment les zones de l'écran et le template les place. Seule la page appelle l'API.
+- **Requêtes** : `getUsers` appelle l'API avec `fetch` natif, sans React. `useUsers(q)` la branche sur l'affichage.
+- **Frappe rapide** : la recherche part 400 ms après la dernière frappe (`useDebounce`) et `AbortController` annule la précédente. Le résultat est gardé avec sa recherche, donc une réponse tardive ne peut pas s'afficher pour une autre.
 - **Enum** : `Route` liste les routes de l'API. Il demande de retirer l'option `erasableSyntaxOnly` du modèle Vite.
 - **Limite de l'API** : l'heure de reprise vient des en-têtes `retry-after` ou `x-ratelimit-reset`.
 - **Maquette** : elle annonce des cartes de 100px, mais les dessine à environ 191px à l'échelle du header de 64px. Ce sont les proportions du dessin qui sont suivies.
@@ -63,7 +67,8 @@ tests/            même structure que src/
 
 - Pagination : l'API renvoie 30 résultats par page.
 - Suspendre les requêtes jusqu'à l'heure de reprise quand la limite de l'API est atteinte.
-- Limiter la taille ou la durée de vie des réponses gardées en mémoire.
+- Garder les réponses en mémoire, pour ne pas refaire une recherche déjà faite.
+- Ajouter un routeur si l'application gagne d'autres pages.
 
 ## Utilisation de l'IA
 
