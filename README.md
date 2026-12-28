@@ -27,6 +27,16 @@ npm run dev
 
 Vérifications : `npm test`, `npm run lint`, `npm run build`.
 
+```
+src/
+├── api/          routes, construction des URL, envoi des requêtes (sans React)
+├── types/        types partagés
+├── hooks/        useDebounce, useFetch
+├── state/        reducer des cartes : sélection, duplication, suppression
+└── components/   un dossier par composant, avec son CSS Module
+tests/            même structure que src/
+```
+
 ## Choix techniques
 
 ### Algo
@@ -36,9 +46,11 @@ Vérifications : `npm test`, `npm run lint`, `npm run build`.
 
 ### Frontend
 
-- **Requêtes** : `fetch` natif, déclenché 300 ms après la dernière frappe et annulé par `AbortController` si la recherche change.
-- **Allers-retours** : les résultats sont gardés en mémoire par recherche. Revenir à une recherche précédente ne consomme pas de requête.
-- **État dérivé** : chaque résultat est rangé avec la recherche à laquelle il répond, donc une réponse tardive ne peut pas s'afficher pour une autre recherche.
+- **Requêtes** : `useFetch(getUsers({ q }))`, avec `fetch` natif. `getUsers` ne fait que construire l'URL ; `useFetch` envoie la requête quand cette URL change.
+- **Types** : l'URL porte le type de sa réponse, donc les paramètres et `data` sont typés et s'autocomplètent sans annotation.
+- **Frappe rapide** : la recherche part 400 ms après la dernière frappe (`useDebounce`) et `AbortController` annule la précédente. Chaque réponse est rangée sous son URL, donc une réponse tardive ne peut pas s'afficher pour une autre recherche.
+- **Allers-retours** : les réponses sont gardées en mémoire. Revenir à une recherche précédente ne consomme pas de requête.
+- **Enum** : `Route` liste les routes de l'API. Il demande de retirer l'option `erasableSyntaxOnly` du modèle Vite.
 - **Limite de l'API** : l'heure de reprise vient des en-têtes `retry-after` ou `x-ratelimit-reset`.
 - **Maquette** : elle annonce des cartes de 100px, mais les dessine à environ 191px à l'échelle du header de 64px. Ce sont les proportions du dessin qui sont suivies.
 - **Résultats** : seule la première page de l'API (30 utilisateurs) est affichée, l'énoncé ne demandant pas de pagination.
@@ -46,6 +58,12 @@ Vérifications : `npm test`, `npm run lint`, `npm run build`.
 - **Duplication** : la copie est placée juste après l'original. L'original reste sélectionné, pas la copie.
 - **Remise à zéro** : la liste a pour `key` la recherche en cours, donc React repart d'un état neuf quand elle change.
 - **Mode édition** : actif au départ pour correspondre à la maquette. Le désactiver masque les contrôles sans perdre la sélection.
+
+### Améliorations possibles
+
+- Pagination : l'API renvoie 30 résultats par page.
+- Suspendre les requêtes jusqu'à l'heure de reprise quand la limite de l'API est atteinte.
+- Limiter la taille ou la durée de vie des réponses gardées en mémoire.
 
 ## Utilisation de l'IA
 
