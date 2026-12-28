@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { SearchStatus } from './components/SearchStatus.tsx'
 import { UserResults } from './components/UserResults.tsx'
-import { useUserSearch } from './hooks/useUserSearch.ts'
+import { getUsers } from './api/github.ts'
+import { useDebounce } from './hooks/useDebounce.ts'
+import { useFetch } from './hooks/useFetch.ts'
 
 export default function App() {
   const [input, setInput] = useState('')
   const [editMode, setEditMode] = useState(true)
-  const search = useUserSearch(input)
+  const q = useDebounce(input.trim(), 400)
+  const { data, error, loading } = useFetch(q ? getUsers({ q }) : null)
 
   return (
     <div className="app">
@@ -32,9 +35,9 @@ export default function App() {
           value={input}
           onChange={(event) => setInput(event.target.value)}
         />
-        <SearchStatus search={search} />
-        {search.status === 'success' && search.users.length > 0 && (
-          <UserResults key={search.query} users={search.users} editMode={editMode} />
+        <SearchStatus isIdle={!q} isEmpty={data?.items.length === 0} loading={loading} error={error} />
+        {data && data.items.length > 0 && (
+          <UserResults key={q} users={data.items} editMode={editMode} />
         )}
       </main>
     </div>

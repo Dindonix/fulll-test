@@ -1,26 +1,26 @@
-import { RateLimitError } from '../api/searchUsers.ts'
-import type { SearchState } from '../hooks/useUserSearch.ts'
+import { RateLimitError } from '../api/client.ts'
+
+type SearchStatusProps = {
+  isIdle: boolean
+  isEmpty: boolean
+  loading: boolean
+  error: unknown
+}
 
 // Always mounted, so that screen readers announce each change of message.
-export function SearchStatus({ search }: { search: SearchState }) {
+export function SearchStatus(props: SearchStatusProps) {
   return (
     <p className="status" role="status">
-      {getMessage(search)}
+      {getMessage(props)}
     </p>
   )
 }
 
-function getMessage(search: SearchState): string {
-  switch (search.status) {
-    case 'idle':
-      return 'Type a name to search for Github users.'
-    case 'loading':
-      return 'Searching…'
-    case 'error':
-      return getErrorMessage(search.error)
-    case 'success':
-      return search.users.length === 0 ? 'No users found.' : ''
-  }
+function getMessage({ isIdle, isEmpty, loading, error }: SearchStatusProps): string {
+  if (isIdle) return 'Type a name to search for Github users.'
+  if (loading) return 'Searching…'
+  if (error) return getErrorMessage(error)
+  return isEmpty ? 'No users found.' : ''
 }
 
 function getErrorMessage(error: unknown): string {

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import App from './App.tsx'
@@ -74,16 +74,20 @@ it('forgets the changes when the search changes, even between cached results', a
   const user = await setupWithResults()
   const input = screen.getByRole('searchbox')
   await user.type(input, 'd')
+  // The previous results stay visible until the debounced search starts.
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
   await screen.findByText('ada')
 
   await user.click(checkbox('Select all users'))
   await user.click(button('Delete selected users'))
   await user.type(input, '{Backspace}')
-  expect(screen.getAllByRole('listitem')).toHaveLength(3)
+  await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(3))
 
+  await user.click(checkbox('Select ada'))
   await user.type(input, 'd')
+  await waitFor(() => expect(count()).toBe('0 elements selected'))
   expect(screen.getAllByRole('listitem')).toHaveLength(3)
-  expect(count()).toBe('0 elements selected')
+  expect(fetchMock).toHaveBeenCalledTimes(2)
 })
 
 it('hides the selection controls when edit mode is off, and keeps the selection', async () => {

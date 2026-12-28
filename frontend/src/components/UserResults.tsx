@@ -1,5 +1,5 @@
 import { useReducer } from 'react'
-import type { GithubUser } from '../api/searchUsers.ts'
+import type { GithubUser } from '../types/github.ts'
 import { areAllSelected, cardsReducer, createCardsState } from '../cards/cardsReducer.ts'
 import { SelectionToolbar } from './SelectionToolbar.tsx'
 import { UserCard } from './UserCard.tsx'

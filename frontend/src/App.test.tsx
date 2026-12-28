@@ -88,7 +88,7 @@ it('reuses the results when going back to a previous search', async () => {
   await screen.findByText('alicia')
   await user.type(input, '{Backspace}')
 
-  expect(screen.getByText('alice')).toBeInTheDocument()
+  expect(await screen.findByText('alice')).toBeInTheDocument()
   expect(requestedQueries()).toEqual(['ali', 'alic'])
 })
 

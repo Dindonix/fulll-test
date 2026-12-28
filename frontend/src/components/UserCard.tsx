@@ -1,4 +1,4 @@
-import type { GithubUser } from '../api/searchUsers.ts'
+import type { GithubUser } from '../types/github.ts'
 import { Checkbox } from './Checkbox.tsx'
 
 type UserCardProps = {
