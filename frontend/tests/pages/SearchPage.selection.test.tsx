@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import App from '../src/App.tsx'
-import { usersResponse } from './utils.ts'
+import { SearchPage } from '../../src/pages/SearchPage/SearchPage.tsx'
+import { usersResponse } from '../utils.ts'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -17,7 +17,7 @@ afterEach(() => {
 })
 
 async function setupWithResults() {
-  render(<App />)
+  render(<SearchPage />)
   const user = userEvent.setup()
   await user.type(screen.getByRole('searchbox'), 'a')
   await screen.findByText('ada')

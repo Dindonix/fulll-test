@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import App from '../src/App.tsx'
-import { usersResponse } from './utils.ts'
+import { SearchPage } from '../../src/pages/SearchPage/SearchPage.tsx'
+import { usersResponse } from '../utils.ts'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -20,7 +20,7 @@ function requestedQueries() {
 }
 
 function setup() {
-  render(<App />)
+  render(<SearchPage />)
   return { user: userEvent.setup(), input: screen.getByRole('searchbox') }
 }
 

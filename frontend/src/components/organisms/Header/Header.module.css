@@ -1,0 +1,17 @@
+.header {
+  position: relative;
+  display: grid;
+  flex: 0 0 64px;
+  place-items: center;
+  background: var(--color-header);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.action {
+  position: absolute;
+  right: var(--gutter);
+}

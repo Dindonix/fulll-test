@@ -1,5 +1,7 @@
-import type { GithubUser } from '../../types/github.ts'
-import { Checkbox } from '../Checkbox/Checkbox.tsx'
+import type { GithubUser } from '../../../types/github.ts'
+import { Avatar } from '../../atoms/Avatar/Avatar.tsx'
+import { ButtonLink } from '../../atoms/ButtonLink/ButtonLink.tsx'
+import { Checkbox } from '../../atoms/Checkbox/Checkbox.tsx'
 import styles from './UserCard.module.css'
 
 type UserCardProps = {
@@ -17,22 +19,14 @@ export function UserCard({ user, editMode, selected, onToggle }: UserCardProps) 
           <Checkbox label={`Select ${user.login}`} checked={selected} onChange={onToggle} />
         </div>
       )}
-      <img className={styles.avatar} src={user.avatar_url} alt="" width={54} height={54} />
+      <Avatar src={user.avatar_url} />
       <p className={styles.identity}>
         <span>{user.id}</span>
         <span className={styles.login} title={user.login}>
           {user.login}
         </span>
       </p>
-      <a
-        className={styles.link}
-        href={user.html_url}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`View profile of ${user.login}`}
-      >
-        View profile
-      </a>
+      <ButtonLink href={user.html_url} text="View profile" label={`View profile of ${user.login}`} />
     </article>
   )
 }

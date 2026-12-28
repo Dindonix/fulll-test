@@ -1,5 +1,6 @@
-import { Checkbox } from '../Checkbox/Checkbox.tsx'
-import { DeleteIcon, DuplicateIcon } from './icons.tsx'
+import { Checkbox } from '../../atoms/Checkbox/Checkbox.tsx'
+import { DeleteIcon, DuplicateIcon } from '../../atoms/Icon/icons.tsx'
+import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import styles from './Toolbar.module.css'
 
 type ToolbarProps = {
@@ -27,24 +28,18 @@ export function Toolbar(props: ToolbarProps) {
       <p className={styles.count} aria-live="polite">
         <strong>{selectedCount}</strong> {selectedCount === 1 ? 'element' : 'elements'} selected
       </p>
-      <button
-        className={styles.iconButton}
-        type="button"
-        aria-label="Duplicate selected users"
+      <IconButton
+        label="Duplicate selected users"
+        icon={<DuplicateIcon />}
         disabled={!hasSelection}
         onClick={props.onDuplicate}
-      >
-        <DuplicateIcon />
-      </button>
-      <button
-        className={styles.iconButton}
-        type="button"
-        aria-label="Delete selected users"
+      />
+      <IconButton
+        label="Delete selected users"
+        icon={<DeleteIcon />}
         disabled={!hasSelection}
         onClick={props.onDelete}
-      >
-        <DeleteIcon />
-      </button>
+      />
     </div>
   )
 }

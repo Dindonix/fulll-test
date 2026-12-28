@@ -1,8 +1,8 @@
 import { useReducer } from 'react'
-import type { GithubUser } from '../../types/github.ts'
-import { areAllSelected, cardsReducer, createCardsState } from '../../state/cardsReducer.ts'
-import { Toolbar } from '../Toolbar/Toolbar.tsx'
-import { UserCard } from '../UserCard/UserCard.tsx'
+import type { GithubUser } from '../../../types/github.ts'
+import { areAllSelected, cardsReducer, createCardsState } from '../../../state/cardsReducer.ts'
+import { Toolbar } from '../../molecules/Toolbar/Toolbar.tsx'
+import { UserCard } from '../../molecules/UserCard/UserCard.tsx'
 import styles from './UserGrid.module.css'
 
 type UserGridProps = {

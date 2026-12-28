@@ -17,10 +17,6 @@
   line-height: 0;
 }
 
-.avatar {
-  border-radius: 50%;
-}
-
 .identity {
   display: flex;
   flex-direction: column;
@@ -35,19 +31,4 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.link {
-  padding: 12px 32px;
-  border-radius: var(--radius);
-  background: var(--color-accent);
-  color: inherit;
-  font-size: 0.75rem;
-  text-decoration: none;
-}
-
-@media (max-width: 600px) {
-  .link {
-    padding-inline: 16px;
-  }
 }
