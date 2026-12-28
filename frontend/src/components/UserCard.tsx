@@ -3,16 +3,19 @@ import { Checkbox } from './Checkbox.tsx'
 
 type UserCardProps = {
   user: GithubUser
+  editMode: boolean
   selected: boolean
   onToggle: () => void
 }
 
-export function UserCard({ user, selected, onToggle }: UserCardProps) {
+export function UserCard({ user, editMode, selected, onToggle }: UserCardProps) {
   return (
     <article className="card">
-      <div className="card__select">
-        <Checkbox label={`Select ${user.login}`} checked={selected} onChange={onToggle} />
-      </div>
+      {editMode && (
+        <div className="card__select">
+          <Checkbox label={`Select ${user.login}`} checked={selected} onChange={onToggle} />
+        </div>
+      )}
       <img className="card__avatar" src={user.avatar_url} alt="" width={54} height={54} />
       <p className="card__identity">
         <span>{user.id}</span>

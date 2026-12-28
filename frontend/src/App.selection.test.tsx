@@ -85,3 +85,17 @@ it('forgets the changes when the search changes, even between cached results', a
   expect(screen.getAllByRole('listitem')).toHaveLength(3)
   expect(count()).toBe('0 elements selected')
 })
+
+it('hides the selection controls when edit mode is off, and keeps the selection', async () => {
+  const user = await setupWithResults()
+  await user.click(checkbox('Select ada'))
+
+  await user.click(button('Edit mode'))
+  expect(button('Edit mode')).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
+  expect(screen.queryByRole('group', { name: 'Selection' })).not.toBeInTheDocument()
+  expect(screen.getAllByRole('listitem')).toHaveLength(3)
+
+  await user.click(button('Edit mode'))
+  expect(checkbox('Select ada')).toBeChecked()
+})

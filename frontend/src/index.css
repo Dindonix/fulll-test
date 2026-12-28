@@ -30,6 +30,7 @@ body {
 }
 
 .header {
+  position: relative;
   display: grid;
   flex: 0 0 64px;
   place-items: center;
@@ -39,6 +40,23 @@ body {
 .header h1 {
   margin: 0;
   font-size: 1rem;
+}
+
+.edit-toggle {
+  position: absolute;
+  right: 24px;
+  padding: 8px 12px;
+  border: 2px solid #000;
+  border-radius: var(--radius);
+  background: none;
+  color: #000;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.edit-toggle[aria-pressed='true'] {
+  background: var(--color-accent);
 }
 
 .main {
@@ -209,6 +227,10 @@ body {
 }
 
 @media (max-width: 600px) {
+  .edit-toggle {
+    right: 16px;
+  }
+
   .toolbar {
     padding-inline: 16px;
   }

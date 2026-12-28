@@ -5,12 +5,21 @@ import { useUserSearch } from './hooks/useUserSearch.ts'
 
 export default function App() {
   const [input, setInput] = useState('')
+  const [editMode, setEditMode] = useState(true)
   const search = useUserSearch(input)
 
   return (
     <div className="app">
       <header className="header">
         <h1>Github Search</h1>
+        <button
+          className="edit-toggle"
+          type="button"
+          aria-pressed={editMode}
+          onClick={() => setEditMode((previous) => !previous)}
+        >
+          Edit mode
+        </button>
       </header>
       <main className="main">
         <input
@@ -25,7 +34,7 @@ export default function App() {
         />
         <SearchStatus search={search} />
         {search.status === 'success' && search.users.length > 0 && (
-          <UserResults key={search.query} users={search.users} />
+          <UserResults key={search.query} users={search.users} editMode={editMode} />
         )}
       </main>
     </div>
