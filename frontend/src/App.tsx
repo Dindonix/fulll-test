@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SearchStatus } from './components/SearchStatus.tsx'
-import { UserCard } from './components/UserCard.tsx'
+import { UserResults } from './components/UserResults.tsx'
 import { useUserSearch } from './hooks/useUserSearch.ts'
 
 export default function App() {
@@ -25,13 +25,7 @@ export default function App() {
         />
         <SearchStatus search={search} />
         {search.status === 'success' && search.users.length > 0 && (
-          <ul className="results" aria-label="Users">
-            {search.users.map((user) => (
-              <li key={user.id}>
-                <UserCard user={user} />
-              </li>
-            ))}
-          </ul>
+          <UserResults key={search.query} users={search.users} />
         )}
       </main>
     </div>

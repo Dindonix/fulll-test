@@ -7,7 +7,7 @@ export type SearchState =
   | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'error'; error: unknown }
-  | { status: 'success'; users: GithubUser[] }
+  | { status: 'success'; query: string; users: GithubUser[] }
 
 type Failure = { query: string; error: unknown }
 
@@ -49,7 +49,7 @@ export function useUserSearch(input: string): SearchState {
   }, [query, shouldFetch])
 
   if (query === '') return { status: 'idle' }
-  if (users) return { status: 'success', users }
+  if (users) return { status: 'success', query, users }
   if (failure?.query === query) return { status: 'error', error: failure.error }
   return { status: 'loading' }
 }

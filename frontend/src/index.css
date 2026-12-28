@@ -73,6 +73,80 @@ body {
   text-align: center;
 }
 
+.toolbar {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.toolbar__count {
+  margin: 0 auto 0 0;
+  font-size: 0.875rem;
+}
+
+.icon-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: #5c5c66;
+  cursor: pointer;
+}
+
+.icon-button:hover:enabled {
+  background: var(--color-surface);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.checkbox {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 3px solid #000;
+  border-radius: 4px;
+  appearance: none;
+  background: center / 100% no-repeat;
+  cursor: pointer;
+}
+
+/* Larger click target than the 18px box. */
+.checkbox::after {
+  position: absolute;
+  inset: -12px;
+  content: '';
+}
+
+.checkbox:checked,
+.checkbox:indeterminate {
+  background-color: var(--color-accent);
+}
+
+.checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.checkbox:indeterminate {
+  background-image: linear-gradient(#000, #000);
+  background-size: 100% 2px;
+}
+
+.checkbox:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .results {
   display: grid;
   flex: 1;
@@ -87,6 +161,7 @@ body {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -95,6 +170,13 @@ body {
   border-radius: var(--radius);
   background: var(--color-surface);
   box-shadow: 3px 3px 5px rgb(0 0 0 / 50%);
+}
+
+.card__select {
+  position: absolute;
+  top: 19px;
+  left: 15px;
+  line-height: 0;
 }
 
 .card__avatar {
@@ -127,6 +209,10 @@ body {
 }
 
 @media (max-width: 600px) {
+  .toolbar {
+    padding-inline: 16px;
+  }
+
   .results {
     grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
     gap: 16px;

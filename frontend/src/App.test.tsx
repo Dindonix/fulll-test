@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import App from './App.tsx'
+import { usersResponse } from './test-utils.ts'
 
 const fetchMock = vi.fn<typeof fetch>()
 
@@ -13,16 +14,6 @@ afterEach(() => {
   fetchMock.mockReset()
   vi.unstubAllGlobals()
 })
-
-function usersResponse(...logins: string[]) {
-  const items = logins.map((login, index) => ({
-    id: index + 1,
-    login,
-    avatar_url: `https://avatars.test/${login}`,
-    html_url: `https://github.com/${login}`,
-  }))
-  return Response.json({ total_count: items.length, incomplete_results: false, items })
-}
 
 function requestedQueries() {
   return fetchMock.mock.calls.map(([url]) => new URL(String(url)).searchParams.get('q'))
