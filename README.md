@@ -12,6 +12,7 @@ Prérequis : Node 22 ou plus.
 ```bash
 cd algo
 npm test
+node index.js 100
 ```
 
 ## Frontend
