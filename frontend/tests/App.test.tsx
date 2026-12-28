@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import App from './App.tsx'
-import { usersResponse } from './test-utils.ts'
+import App from '../src/App.tsx'
+import { usersResponse } from './utils.ts'
 
 const fetchMock = vi.fn<typeof fetch>()
 

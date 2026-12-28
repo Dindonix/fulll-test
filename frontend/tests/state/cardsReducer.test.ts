@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
-import type { GithubUser } from '../types/github.ts'
-import { areAllSelected, cardsReducer, createCardsState, type CardsAction, type CardsState } from './cardsReducer.ts'
+import { areAllSelected, cardsReducer, createCardsState } from '../../src/state/cardsReducer.ts'
+import type { CardsAction, CardsState } from '../../src/types/card.ts'
+import type { GithubUser } from '../../src/types/github.ts'
 
 const users: GithubUser[] = ['ada', 'bob', 'cleo'].map((login, index) => ({
   id: 100 + index,
