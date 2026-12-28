@@ -27,19 +27,14 @@ npm run dev
 
 Vérifications : `npm test`, `npm run lint`, `npm run build`.
 
-### Avancement
-
-- [x] Recherche à la frappe, sans bouton ni touche Entrée
-- [x] Aucun résultat
-- [x] Limite de requêtes de l'API Github
-- [x] Frappe rapide et allers-retours dans la recherche
-- [ ] Case à cocher sur chaque carte
-- [ ] Tout sélectionner, avec le nombre d'éléments sélectionnés
-- [ ] Dupliquer et supprimer la sélection, remis à zéro quand la recherche change
-- [ ] Bonus : mode édition
-- [ ] Responsive et fidélité à la maquette
-
 ## Choix techniques
+
+### Algo
+
+- **Règles** : elles sont décrites par des données. En ajouter une ne change pas l'algorithme, et « FizzBuzz » découle des deux premières.
+- **Générateur** : les valeurs sont produites une par une, donc la mémoire utilisée ne dépend pas de N.
+
+### Frontend
 
 - **Requêtes** : `fetch` natif, déclenché 300 ms après la dernière frappe et annulé par `AbortController` si la recherche change.
 - **Allers-retours** : les résultats sont gardés en mémoire par recherche. Revenir à une recherche précédente ne consomme pas de requête.
@@ -47,7 +42,14 @@ Vérifications : `npm test`, `npm run lint`, `npm run build`.
 - **Limite de l'API** : l'heure de reprise vient des en-têtes `retry-after` ou `x-ratelimit-reset`.
 - **Maquette** : elle annonce des cartes de 100px, mais les dessine à environ 191px à l'échelle du header de 64px. Ce sont les proportions du dessin qui sont suivies.
 - **Résultats** : seule la première page de l'API (30 utilisateurs) est affichée, l'énoncé ne demandant pas de pagination.
+- **Sélection** : un reducer pur, testé sans React, gère les cartes. Chaque carte a son propre identifiant, car un doublon garde l'`id` Github de l'original.
+- **Duplication** : la copie est placée juste après l'original. L'original reste sélectionné, pas la copie.
+- **Remise à zéro** : la liste a pour `key` la recherche en cours, donc React repart d'un état neuf quand elle change.
+- **Mode édition** : actif au départ pour correspondre à la maquette. Le désactiver masque les contrôles sans perdre la sélection.
 
 ## Utilisation de l'IA
 
-À compléter avant le rendu : outils utilisés, usage, relecture et vérification.
+- **Outil** : Claude Code.
+- **Usage** : mise en place des projets, écriture du code, des tests et de cette documentation, à partir de l'énoncé et de la maquette.
+- **Vérification par l'outil** : tests, lint, compilation TypeScript, et captures dans Chromium en trois largeurs comparées à la maquette.
+- **Relecture** : à compléter par le candidat avant le rendu.
