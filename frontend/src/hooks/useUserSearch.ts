@@ -5,7 +5,7 @@ import type { GithubUser } from '../types/github.ts'
 type Result = { q: string; users?: GithubUser[]; error?: unknown }
 
 /** Searches the Github users matching `q`. An empty `q` searches nothing. */
-export function useUsers(q: string) {
+export function useUserSearch(q: string) {
   const [result, setResult] = useState<Result | null>(null)
   const cache = useRef(new Map<string, GithubUser[]>())
 

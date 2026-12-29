@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { useUsers } from '../../src/hooks/useUsers.ts'
+import { useUserSearch } from '../../src/hooks/useUserSearch.ts'
 import { usersResponse } from '../utils.ts'
 
 const fetchMock = vi.fn<typeof fetch>()
@@ -15,7 +15,7 @@ afterEach(() => {
 })
 
 function setup(q: string) {
-  return renderHook(({ q }) => useUsers(q), { initialProps: { q } })
+  return renderHook(({ q }) => useUserSearch(q), { initialProps: { q } })
 }
 
 it('fetches nothing without a query', () => {

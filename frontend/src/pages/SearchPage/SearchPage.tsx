@@ -5,13 +5,13 @@ import { Header } from '../../components/organisms/Header/Header.tsx'
 import { UserGrid } from '../../components/organisms/UserGrid/UserGrid.tsx'
 import { PageLayout } from '../../components/templates/PageLayout/PageLayout.tsx'
 import { useDebounce } from '../../hooks/useDebounce.ts'
-import { useUsers } from '../../hooks/useUsers.ts'
+import { useUserSearch } from '../../hooks/useUserSearch.ts'
 
 export function SearchPage() {
   const [input, setInput] = useState('')
   const [editMode, setEditMode] = useState(true)
   const q = useDebounce(input.trim(), 400)
-  const { users, error, loading } = useUsers(q)
+  const { users, error, loading } = useUserSearch(q)
 
   return (
     <PageLayout
