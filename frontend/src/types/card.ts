@@ -5,15 +5,3 @@ export type Card = {
   id: number
   user: GithubUser
 }
-
-export type CardsState = {
-  cards: Card[]
-  selectedIds: ReadonlySet<number>
-  nextId: number
-}
-
-export type CardsAction =
-  | { type: 'cardToggled'; id: number }
-  | { type: 'allToggled' }
-  | { type: 'selectionDuplicated' }
-  | { type: 'selectionDeleted' }

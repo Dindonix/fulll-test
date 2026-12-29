@@ -31,8 +31,7 @@ Vérifications : `npm test`, `npm run lint`, `npm run build`.
 src/
 ├── api/              appels à l'API Github (sans React)
 ├── types/            types partagés
-├── hooks/            useDebounce, useUsers
-├── state/            reducer des cartes : sélection, duplication, suppression
+├── hooks/            useDebounce, useUsers, useCards
 ├── components/
 │   ├── atoms/        Avatar, ButtonLink, Checkbox, Icon, IconButton, SearchInput, ToggleButton
 │   ├── molecules/    StatusMessage, Toolbar, UserCard
@@ -58,7 +57,7 @@ tests/
 - **Limite de l'API** : l'heure de reprise vient des en-têtes `retry-after` ou `x-ratelimit-reset`.
 - **Maquette** : elle annonce des cartes de 100px, mais les dessine à environ 191px à l'échelle du header de 64px. Ce sont les proportions du dessin qui sont suivies.
 - **Résultats** : seule la première page de l'API (30 utilisateurs) est affichée, l'énoncé ne demandant pas de pagination.
-- **Sélection** : un reducer pur, testé sans React, gère les cartes. Chaque carte a son propre identifiant, car un doublon garde l'`id` Github de l'original.
+- **Sélection** : le hook `useCards` gère les cartes et leur sélection avec `useState`. Chaque carte a son propre identifiant, car un doublon garde l'`id` Github de l'original.
 - **Duplication** : la copie est placée juste après l'original. L'original reste sélectionné, pas la copie.
 - **Remise à zéro** : la liste a pour `key` la recherche en cours, donc React repart d'un état neuf quand elle change.
 - **Mode édition** : actif au départ pour correspondre à la maquette. Le désactiver masque les contrôles sans perdre la sélection.
