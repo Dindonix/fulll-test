@@ -98,20 +98,14 @@ it('tells when there is no result', async () => {
   expect(await screen.findByText('No users found.')).toBeInTheDocument()
 })
 
-it('tells when to retry once the rate limit is reached', async () => {
-  const reset = new Date('2030-01-01T12:00:00Z')
-  fetchMock.mockResolvedValue(
-    new Response('{}', {
-      status: 403,
-      headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': `${reset.getTime() / 1000}` },
-    }),
-  )
+it('tells when the rate limit is reached', async () => {
+  fetchMock.mockResolvedValue(new Response('{}', { status: 403 }))
   const { user, input } = setup()
 
   await user.type(input, 'octo')
 
   expect(
-    await screen.findByText(`Too many searches. Please try again after ${reset.toLocaleTimeString()}.`),
+    await screen.findByText('Too many searches. Please try again in a minute.'),
   ).toBeInTheDocument()
 })
 

@@ -20,12 +20,7 @@ export function StatusMessage(props: StatusMessageProps) {
 function getMessage({ isIdle, isEmpty, loading, error }: StatusMessageProps): string {
   if (isIdle) return 'Type a name to search for Github users.'
   if (loading) return 'Searching…'
-  if (error) return getErrorMessage(error)
+  if (error instanceof RateLimitError) return 'Too many searches. Please try again in a minute.'
+  if (error) return 'Something went wrong. Please try again.'
   return isEmpty ? 'No users found.' : ''
-}
-
-function getErrorMessage(error: unknown): string {
-  if (!(error instanceof RateLimitError)) return 'Something went wrong. Please try again.'
-  if (!error.retryAt) return 'Too many searches. Please try again in a minute.'
-  return `Too many searches. Please try again after ${error.retryAt.toLocaleTimeString()}.`
 }

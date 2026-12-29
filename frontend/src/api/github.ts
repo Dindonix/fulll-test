@@ -3,36 +3,17 @@ import { Route } from './routes.ts'
 
 const API_URL = 'https://api.github.com'
 
-export class RateLimitError extends Error {
-  readonly retryAt: Date | null
-
-  constructor(retryAt: Date | null) {
-    super('Github API rate limit exceeded')
-    this.retryAt = retryAt
-  }
-}
+export class RateLimitError extends Error {}
 
 export async function getUsers(
   params: SearchUsersParams,
   signal: AbortSignal,
 ): Promise<SearchUsersResponse> {
-  const res = await fetch(`${API_URL}${Route.SearchUsers}?${new URLSearchParams(params)}`, { signal })
+  const query = new URLSearchParams(params)
+  const res = await fetch(`${API_URL}${Route.SearchUsers}?${query}`, { signal })
 
-  if (isRateLimited(res)) throw new RateLimitError(getRetryDate(res.headers))
+  // Github answers 403 or 429 when there are too many searches.
+  if (res.status === 403 || res.status === 429) throw new RateLimitError()
   if (!res.ok) throw new Error(`Github error ${res.status}`)
   return res.json()
-}
-
-// 403 can also mean "forbidden": only the headers tell the difference.
-function isRateLimited({ status, headers }: Response) {
-  if (status === 429) return true
-  return status === 403 && (headers.get('x-ratelimit-remaining') === '0' || headers.has('retry-after'))
-}
-
-function getRetryDate(headers: Headers): Date | null {
-  const seconds = Number(headers.get('retry-after'))
-  if (seconds > 0) return new Date(Date.now() + seconds * 1000)
-
-  const reset = Number(headers.get('x-ratelimit-reset'))
-  return reset > 0 ? new Date(reset * 1000) : null
 }

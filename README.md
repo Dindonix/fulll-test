@@ -54,7 +54,7 @@ tests/
 - **Requêtes** : `getUsers` appelle l'API avec `fetch` natif, sans React. `useUsers(q)` la branche sur l'affichage.
 - **Frappe rapide** : la recherche part 400 ms après la dernière frappe (`useDebounce`) et `AbortController` annule la précédente. Le résultat est gardé avec sa recherche, donc une réponse tardive ne peut pas s'afficher pour une autre.
 - **Enum** : `Route` liste les routes de l'API. Il demande de retirer l'option `erasableSyntaxOnly` du modèle Vite.
-- **Limite de l'API** : l'heure de reprise vient des en-têtes `retry-after` ou `x-ratelimit-reset`.
+- **Limite de l'API** : une réponse 403 ou 429 affiche un message dédié, qui invite à réessayer dans une minute.
 - **Maquette** : elle annonce des cartes de 100px, mais les dessine à environ 191px à l'échelle du header de 64px. Ce sont les proportions du dessin qui sont suivies.
 - **Résultats** : seule la première page de l'API (30 utilisateurs) est affichée, l'énoncé ne demandant pas de pagination.
 - **Sélection** : le hook `useCards` gère les cartes et leur sélection avec `useState`. Chaque carte a son propre identifiant, car un doublon garde l'`id` Github de l'original.
@@ -65,7 +65,7 @@ tests/
 ### Améliorations possibles
 
 - Pagination : l'API renvoie 30 résultats par page.
-- Suspendre les requêtes jusqu'à l'heure de reprise quand la limite de l'API est atteinte.
+- Quand la limite de l'API est atteinte, lire l'heure de reprise dans les en-têtes et suspendre les requêtes jusque-là.
 - Garder les réponses en mémoire, pour ne pas refaire une recherche déjà faite.
 - Ajouter un routeur si l'application gagne d'autres pages.
 
