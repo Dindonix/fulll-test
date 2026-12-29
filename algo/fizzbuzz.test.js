@@ -2,24 +2,22 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fizzbuzz } from './fizzbuzz.js'
 
-test('displays every value from 1 to N', () => {
-  assert.deepEqual(
-    [...fizzbuzz(15)],
-    ['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz'],
-  )
+test('returns Fizz for multiples of 3', () => {
+  assert.equal(fizzbuzz(3), 'Fizz')
+  assert.equal(fizzbuzz(9), 'Fizz')
 })
 
-test('stops at N included', () => {
-  assert.deepEqual([...fizzbuzz(1)], ['1'])
+test('returns Buzz for multiples of 5', () => {
+  assert.equal(fizzbuzz(5), 'Buzz')
+  assert.equal(fizzbuzz(20), 'Buzz')
 })
 
-test('computes values lazily', () => {
-  const values = fizzbuzz(Number.MAX_SAFE_INTEGER)
-  assert.equal(values.next().value, '1')
+test('returns FizzBuzz for multiples of 3 and 5', () => {
+  assert.equal(fizzbuzz(15), 'FizzBuzz')
+  assert.equal(fizzbuzz(30), 'FizzBuzz')
 })
 
-for (const limit of [0, -1, 1.5, NaN, Infinity, '15', undefined]) {
-  test(`rejects ${typeof limit} ${limit}`, () => {
-    assert.throws(() => [...fizzbuzz(limit)], RangeError)
-  })
-}
+test('returns the number otherwise', () => {
+  assert.equal(fizzbuzz(1), '1')
+  assert.equal(fizzbuzz(7), '7')
+})

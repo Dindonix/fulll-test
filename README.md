@@ -46,8 +46,8 @@ tests/
 
 ### Algo
 
-- **Règles** : elles sont décrites par des données. En ajouter une ne change pas l'algorithme, et « FizzBuzz » découle des deux premières.
-- **Générateur** : les valeurs sont produites une par une, donc la mémoire utilisée ne dépend pas de N.
+- **Règles** : `fizzbuzz` traite un seul nombre, avec une condition par règle de l'énoncé. Le cas 15 est testé en premier, car un multiple de 15 est aussi un multiple de 3 et de 5.
+- **Passage à l'échelle** : `index.js` affiche chaque valeur dès qu'elle est calculée, sans construire de tableau. Le temps de calcul est proportionnel à N.
 
 ### Frontend
 

@@ -1,9 +1,10 @@
 import { fizzbuzz } from './fizzbuzz.js'
 
-try {
-  for (const value of fizzbuzz(Number(process.argv[2]))) console.log(value)
-} catch (error) {
-  if (!(error instanceof RangeError)) throw error
-  console.error(`${error.message}. Usage: node index.js <N>`)
+const limit = Number(process.argv[2])
+
+if (Number.isSafeInteger(limit) && limit > 0) {
+  for (let number = 1; number <= limit; number++) console.log(fizzbuzz(number))
+} else {
+  console.error('N must be a positive integer. Usage: node index.js <N>')
   process.exitCode = 1
 }
