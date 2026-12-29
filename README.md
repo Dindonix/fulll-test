@@ -74,4 +74,5 @@ tests/
 - **Outil** : Claude Code.
 - **Usage** : mise en place des projets, écriture du code, des tests et de cette documentation, à partir de l'énoncé et de la maquette.
 - **Vérification par l'outil** : tests, lint, compilation TypeScript, et captures dans Chromium en trois largeurs comparées à la maquette.
-- **Relecture** : à compléter par le candidat avant le rendu.
+- **Relecture** : j'ai relu les fichiers principaux et choisi l'organisation du projet. J'ai surtout tenu à découper la logique en hooks, avec un seul rôle chacun : `useDebounce` pour la frappe, `useUserSearch` pour la recherche, `useCards` pour les cartes et leur sélection. Les composants, rangés en atomic design, se concentrent ainsi sur l'affichage. J'ai aussi fait remplacer le reducer des cartes par `useState` : pour quatre actions simples, utilisées par un seul composant, les types d'actions et le `dispatch` ajoutaient du code sans rendre la logique plus claire. `useCards` expose à la place des fonctions directes, comme `duplicateSelected`.
+- **Tests manuels** : dans le navigateur, j'ai vérifié la recherche, la limite de l'API, la barre d'outils, la duplication et la suppression.
