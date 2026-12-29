@@ -56,6 +56,34 @@ it('shows no user of the previous search while loading the next one', async () =
   expect(result.current).toEqual({ users: undefined, error: undefined, loading: true })
 })
 
+it('does not request again a search already done', async () => {
+  fetchMock
+    .mockResolvedValueOnce(usersResponse('ada'))
+    .mockResolvedValueOnce(usersResponse('bob'))
+  const { result, rerender } = setup('ada')
+  await waitFor(() => expect(result.current.users?.[0].login).toBe('ada'))
+  rerender({ q: 'bob' })
+  await waitFor(() => expect(result.current.users?.[0].login).toBe('bob'))
+
+  rerender({ q: 'ada' })
+  expect(result.current.users?.[0].login).toBe('ada')
+  expect(fetchMock).toHaveBeenCalledTimes(2)
+})
+
+it('requests again a search that failed', async () => {
+  fetchMock
+    .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    .mockResolvedValueOnce(usersResponse('bob'))
+    .mockResolvedValueOnce(usersResponse('ada'))
+  const { result, rerender } = setup('ada')
+  await waitFor(() => expect(result.current.error).toBeDefined())
+  rerender({ q: 'bob' })
+  await waitFor(() => expect(result.current.users?.[0].login).toBe('bob'))
+
+  rerender({ q: 'ada' })
+  await waitFor(() => expect(result.current.users?.[0].login).toBe('ada'))
+})
+
 it('gives the error of a failed search', async () => {
   fetchMock.mockRejectedValue(new TypeError('Failed to fetch'))
   const { result } = setup('ada')

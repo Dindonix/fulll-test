@@ -55,6 +55,7 @@ tests/
 - **Requêtes** : `getUsers` appelle l'API avec `fetch` natif, sans React. `useUsers(q)` la branche sur l'affichage.
 - **Frappe rapide** : la recherche part 400 ms après la dernière frappe (`useDebounce`) et `AbortController` annule la précédente. Le résultat est gardé avec sa recherche, donc une réponse tardive ne peut pas s'afficher pour une autre.
 - **Enum** : `Route` liste les routes de l'API. Il demande de retirer l'option `erasableSyntaxOnly` du modèle Vite.
+- **Retour en arrière** : `useUsers` garde en mémoire les recherches réussies, donc revenir à l'une d'elles n'envoie pas de requête. Les erreurs ne sont pas gardées. Le cache est vidé au rechargement de la page.
 - **Limite de l'API** : une réponse 403 ou 429 affiche un message dédié, qui invite à réessayer dans une minute.
 - **Maquette** : elle annonce des cartes de 100px, mais les dessine à environ 191px à l'échelle du header de 64px. Ce sont les proportions du dessin qui sont suivies.
 - **Résultats** : seule la première page de l'API (30 utilisateurs) est affichée, l'énoncé ne demandant pas de pagination.
@@ -67,7 +68,6 @@ tests/
 
 - Pagination : l'API renvoie 30 résultats par page.
 - Quand la limite de l'API est atteinte, lire l'heure de reprise dans les en-têtes et suspendre les requêtes jusque-là.
-- Garder les réponses en mémoire, pour ne pas refaire une recherche déjà faite.
 - Ajouter un routeur si l'application gagne d'autres pages.
 
 ## Utilisation de l'IA
