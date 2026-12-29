@@ -32,6 +32,7 @@ src/
 ├── api/              appels à l'API Github (sans React)
 ├── types/            types partagés
 ├── hooks/            useDebounce, useUsers, useCards
+├── utils/            getMessage (texte affiché selon l'état de la recherche)
 ├── components/
 │   ├── atoms/        Avatar, ButtonLink, Checkbox, Icon, IconButton, SearchInput, ToggleButton
 │   ├── molecules/    StatusMessage, Toolbar, UserCard
